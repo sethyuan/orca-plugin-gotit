@@ -13,16 +13,23 @@ export default defineConfig(({ command }) => {
       },
     },
     build: {
-      minify: false,
+      minify: true,
       lib: {
         entry: "src/main.tsx",
         fileName: "index",
         formats: ["es"],
       },
       rollupOptions: {
-        external: ["react", "valtio"],
+        external: ["react", "react-dom", "valtio"],
       },
     },
-    plugins: [react(), externalGlobals({ react: "React", valtio: "Valtio" })],
+    plugins: [
+      react(),
+      externalGlobals({
+        react: "React",
+        "react-dom": "ReactDOM",
+        valtio: "Valtio",
+      }),
+    ],
   };
 });
