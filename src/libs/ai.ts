@@ -156,9 +156,7 @@ Please evaluate each answer. For each question, present the evaluation in the fo
 """
 {Question text}
 {Options}
-
 {Explanation}
-
 {Learning Tip}
 """
 
@@ -167,7 +165,6 @@ Please evaluate each answer. For each question, present the evaluation in the fo
 - Append \` ${yourAnswerMarker}\` to the user's selected option(s).
 - If the user selected a correct option, it should have both ✅ and the marker.
 - If the user selected an incorrect option, it should have both ❌ and the marker.
-- Use the exact original text of each option — do not paraphrase or reword.
 
 ## Explanation
 Provide a detailed explanation of the correct answer with reference to the domain knowledge.
@@ -184,7 +181,8 @@ export const PRESENT_QUIZ_TOOL: ChatCompletionFunctionTool = {
   type: "function",
   function: {
     name: "present_quiz",
-    description: "Present quiz questions with answer options to the user. For 'single' and 'multi' type questions, you MUST provide the 'options' array. For 'text' type questions, options are not needed.",
+    description:
+      "Present quiz questions with answer options to the user. For 'single' and 'multi' type questions, you MUST provide the 'options' array. For 'text' type questions, options are not needed.",
     parameters: {
       type: "object",
       properties: {
@@ -207,7 +205,8 @@ export const PRESENT_QUIZ_TOOL: ChatCompletionFunctionTool = {
               },
               options: {
                 type: "array",
-                description: "Option labels in Markdown. Required when type is 'single' or 'multi'; omit for type 'text'.",
+                description:
+                  "Option labels in Markdown. Required when type is 'single' or 'multi'; omit for type 'text'.",
                 items: {
                   type: "string",
                   description: "Option label in Markdown",
