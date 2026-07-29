@@ -490,6 +490,7 @@ export default function GotItBlock({
 
       {phase === "quiz" && (
         <QuizView
+          rndId={`${blockId}_${rndId}`}
           questions={questions}
           answers={answers}
           domain={domain}

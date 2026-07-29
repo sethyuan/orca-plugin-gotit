@@ -7,6 +7,7 @@ import QuestionCard from "./QuestionCard";
 const { Button } = orca.components;
 
 type Props = {
+  rndId: string;
   questions: Question[];
   answers: Record<string, AnswerValue>;
   domain: string;
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export default function QuizView({
+  rndId,
   questions,
   answers,
   domain,
@@ -62,6 +64,7 @@ export default function QuizView({
       {questions.map((q, i) => (
         <QuestionCard
           key={q.id}
+          groupId={rndId}
           question={q}
           index={i}
           value={answers[q.id]}

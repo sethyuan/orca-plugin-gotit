@@ -7,6 +7,7 @@ import { renderMarkdown } from "../libs/markdown";
 const { Checkbox, CompositionTextArea } = orca.components;
 
 type Props = {
+  groupId: string | number;
   question: Question;
   index: number;
   value: string | string[] | undefined;
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function QuestionCard({
+  groupId,
   question,
   index,
   value,
@@ -80,7 +82,7 @@ export default function QuestionCard({
           const checked = isMulti
             ? selected.includes(option)
             : value === option;
-          const optId = `gotit-q-${index}-${oi}`;
+          const optId = `gotit-q-${groupId}-${index}-${oi}`;
           return (
             <div key={oi} className="gotit-option-row">
               {isMulti ? (
@@ -93,7 +95,7 @@ export default function QuestionCard({
                 <input
                   type="radio"
                   id={optId}
-                  name={`gotit-q-${index}`}
+                  name={`gotit-q-${groupId}-${index}`}
                   checked={checked}
                   onChange={() => handleToggle(option)}
                   className="gotit-option-input"
