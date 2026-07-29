@@ -338,81 +338,78 @@
   white-space: normal;
 }
 
-.gotit-evaluation-content h1,
-.gotit-evaluation-content h2,
-.gotit-evaluation-content h3 {
+.gotit-container h1,
+.gotit-container h2,
+.gotit-container h3 {
   margin-top: 20px;
   margin-bottom: 8px;
 }
 
-.gotit-evaluation-content h1:first-child,
-.gotit-evaluation-content h2:first-child,
-.gotit-evaluation-content h3:first-child {
+.gotit-container h1:first-child,
+.gotit-container h2:first-child,
+.gotit-container h3:first-child {
   margin-top: 0;
 }
 
-.gotit-evaluation-content p {
+.gotit-container p {
   margin: 8px 0;
 }
 
-.gotit-evaluation-content ol {
+.gotit-container ol {
   padding-left: var(--orca-spacing-xl);
   margin: var(--orca-spacing-md) 0;
 }
 
-.gotit-evaluation-content ul {
+.gotit-container ul {
   padding-left: var(--orca-spacing-xl);
   list-style: revert;
   margin: var(--orca-spacing-md) 0;
 }
 
-.gotit-evaluation-content li {
+.gotit-container li {
   line-height: var(--orca-lineheight-md);
 }
 
-.gotit-evaluation-content img {
+.gotit-container img {
   max-width: 100%;
 }
 
-.gotit-evaluation-content code {
+.gotit-container code {
   padding: 2px 4px;
   background: var(--orca-color-bg-2);
   border-radius: var(--orca-radius-xs, 2px);
   font-size: 0.9em;
 }
 
-.gotit-evaluation-content pre {
+.gotit-container pre {
   position: relative;
-  background-color: var(--orca-color-bg-3);
-  border-radius: var(--orca-radius-md);
-  padding: var(--orca-spacing-md);
   margin: var(--orca-spacing-md) 0;
   overflow-x: auto;
   font-family: var(--orca-fontfamily-code);
   font-size: var(--orca-fontsize-sm);
-  line-height: var(--orca-lineheight-md);
+  line-height: var(--orca-lineheight-sm);
   display: flex;
   align-items: flex-start;
 }
 
-.gotit-evaluation-content pre code {
+.gotit-container pre code {
   background: none;
   padding: 0;
   border-radius: 0;
 }
 
-.gotit-evaluation-content hr {
+.gotit-container hr {
   margin: var(--orca-spacing-xl) 0;
   border-top: var(--orca-border-general);
 }
 
-.gotit-evaluation-content .gotit-evaluation-content-table {
+.gotit-container .gotit-container-table {
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: var(--orca-spacing-md);
 }
 
-.gotit-evaluation-content table {
+.gotit-container table {
   width: max-content;
   border-spacing: 0;
   border: var(--orca-border-general);
@@ -420,15 +417,15 @@
   overflow: clip;
 }
 
-.gotit-evaluation-content table thead {
+.gotit-container table thead {
   background-color: var(--orca-color-gray-2);
 }
 
-.gotit-evaluation-content table tr:nth-child(even) {
+.gotit-container table tr:nth-child(even) {
   background-color: var(--orca-color-bg-3);
 }
 
-.gotit-evaluation-content table :is(th, td) {
+.gotit-container table :is(th, td) {
   border-bottom: var(--orca-border-general);
   padding: var(--orca-spacing-md) var(--orca-spacing-lg);
   width: max-content;
@@ -436,71 +433,71 @@
   text-align: start;
 }
 
-.gotit-evaluation-content table thead :is(th, td) {
+.gotit-container table thead :is(th, td) {
   border-bottom: solid 2px var(--orca-color-border);
 }
 
-.gotit-evaluation-content table tr:last-child :is(th, td) {
+.gotit-container table tr:last-child :is(th, td) {
   border-bottom: none;
 }
 
 /* Prism.js 语法高亮 - 浅色模式 */
-.gotit-evaluation-content .token.comment,
-.gotit-evaluation-content .token.prolog,
-.gotit-evaluation-content .token.doctype,
-.gotit-evaluation-content .token.cdata {
+.gotit-container .token.comment,
+.gotit-container .token.prolog,
+.gotit-container .token.doctype,
+.gotit-container .token.cdata {
   color: #708090;
 }
 
-.gotit-evaluation-content .token.punctuation {
+.gotit-container .token.punctuation {
   color: #999;
 }
 
-.gotit-evaluation-content .token.property,
-.gotit-evaluation-content .token.tag,
-.gotit-evaluation-content .token.boolean,
-.gotit-evaluation-content .token.number,
-.gotit-evaluation-content .token.constant,
-.gotit-evaluation-content .token.symbol,
-.gotit-evaluation-content .token.deleted {
+.gotit-container .token.property,
+.gotit-container .token.tag,
+.gotit-container .token.boolean,
+.gotit-container .token.number,
+.gotit-container .token.constant,
+.gotit-container .token.symbol,
+.gotit-container .token.deleted {
   color: #905;
 }
 
-.gotit-evaluation-content .token.selector,
-.gotit-evaluation-content .token.attr-name,
-.gotit-evaluation-content .token.string,
-.gotit-evaluation-content .token.char,
-.gotit-evaluation-content .token.builtin,
-.gotit-evaluation-content .token.inserted {
+.gotit-container .token.selector,
+.gotit-container .token.attr-name,
+.gotit-container .token.string,
+.gotit-container .token.char,
+.gotit-container .token.builtin,
+.gotit-container .token.inserted {
   color: #690;
 }
 
-.gotit-evaluation-content .token.operator,
-.gotit-evaluation-content .token.entity,
-.gotit-evaluation-content .token.url,
-.gotit-evaluation-content .language-css .token.string,
-.gotit-evaluation-content .style .token.string {
+.gotit-container .token.operator,
+.gotit-container .token.entity,
+.gotit-container .token.url,
+.gotit-container .language-css .token.string,
+.gotit-container .style .token.string {
   color: #9a6e3a;
 }
 
-.gotit-evaluation-content .token.atrule,
-.gotit-evaluation-content .token.attr-value,
-.gotit-evaluation-content .token.keyword {
+.gotit-container .token.atrule,
+.gotit-container .token.attr-value,
+.gotit-container .token.keyword {
   color: #07a;
 }
 
-.gotit-evaluation-content .token.function,
-.gotit-evaluation-content .token.class-name {
+.gotit-container .token.function,
+.gotit-container .token.class-name {
   color: #DD4A68;
 }
 
-.gotit-evaluation-content .token.regex,
-.gotit-evaluation-content .token.important,
-.gotit-evaluation-content .token.variable {
+.gotit-container .token.regex,
+.gotit-container .token.important,
+.gotit-container .token.variable {
   color: #e90;
 }
 
-.gotit-evaluation-content blockquote {
+.gotit-container blockquote {
   margin: 8px 0;
   padding: 4px 12px;
   border-left: 3px solid var(--orca-color-primary-5);
@@ -508,66 +505,66 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .gotit-evaluation-content table thead {
+  .gotit-container table thead {
     background-color: var(--orca-color-gray-9);
   }
 
   /* Prism.js 语法高亮 - 暗色模式 */
-  .gotit-evaluation-content .token.comment,
-  .gotit-evaluation-content .token.prolog,
-  .gotit-evaluation-content .token.doctype,
-  .gotit-evaluation-content .token.cdata {
+  .gotit-container .token.comment,
+  .gotit-container .token.prolog,
+  .gotit-container .token.doctype,
+  .gotit-container .token.cdata {
     color: #8292a2;
   }
 
-  .gotit-evaluation-content .token.punctuation {
+  .gotit-container .token.punctuation {
     color: #f8f8f2;
   }
 
-  .gotit-evaluation-content .token.property,
-  .gotit-evaluation-content .token.tag,
-  .gotit-evaluation-content .token.constant,
-  .gotit-evaluation-content .token.symbol,
-  .gotit-evaluation-content .token.deleted {
+  .gotit-container .token.property,
+  .gotit-container .token.tag,
+  .gotit-container .token.constant,
+  .gotit-container .token.symbol,
+  .gotit-container .token.deleted {
     color: #f92672;
   }
 
-  .gotit-evaluation-content .token.boolean,
-  .gotit-evaluation-content .token.number {
+  .gotit-container .token.boolean,
+  .gotit-container .token.number {
     color: #ae81ff;
   }
 
-  .gotit-evaluation-content .token.selector,
-  .gotit-evaluation-content .token.attr-name,
-  .gotit-evaluation-content .token.string,
-  .gotit-evaluation-content .token.char,
-  .gotit-evaluation-content .token.builtin,
-  .gotit-evaluation-content .token.inserted {
+  .gotit-container .token.selector,
+  .gotit-container .token.attr-name,
+  .gotit-container .token.string,
+  .gotit-container .token.char,
+  .gotit-container .token.builtin,
+  .gotit-container .token.inserted {
     color: #a6e22e;
   }
 
-  .gotit-evaluation-content .token.operator,
-  .gotit-evaluation-content .token.entity,
-  .gotit-evaluation-content .token.url,
-  .gotit-evaluation-content .language-css .token.string,
-  .gotit-evaluation-content .style .token.string {
+  .gotit-container .token.operator,
+  .gotit-container .token.entity,
+  .gotit-container .token.url,
+  .gotit-container .language-css .token.string,
+  .gotit-container .style .token.string {
     color: #f8f8f2;
   }
 
-  .gotit-evaluation-content .token.atrule,
-  .gotit-evaluation-content .token.attr-value,
-  .gotit-evaluation-content .token.keyword {
+  .gotit-container .token.atrule,
+  .gotit-container .token.attr-value,
+  .gotit-container .token.keyword {
     color: #66d9ef;
   }
 
-  .gotit-evaluation-content .token.function,
-  .gotit-evaluation-content .token.class-name {
+  .gotit-container .token.function,
+  .gotit-container .token.class-name {
     color: #e6db74;
   }
 
-  .gotit-evaluation-content .token.regex,
-  .gotit-evaluation-content .token.important,
-  .gotit-evaluation-content .token.variable {
+  .gotit-container .token.regex,
+  .gotit-container .token.important,
+  .gotit-container .token.variable {
     color: #fd971f;
   }
 }

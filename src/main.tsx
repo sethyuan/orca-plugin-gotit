@@ -3,6 +3,8 @@ import { initDomains } from "./libs/domains";
 import { setupL10N, t } from "./libs/l10n";
 import { initQuestions } from "./libs/questions";
 import { isBlockEmpty } from "./libs/utils";
+import "katex/dist/katex.min.css";
+import "./styles.css";
 import zhCN from "./translations/zhCN";
 
 let pluginName: string;
@@ -83,19 +85,14 @@ export async function load(_name: string) {
   });
 
   // Inject styles
-  orca.themes.injectCSSResource(`${pluginName}/dist/styles.css`, pluginName);
-  // Inject KaTeX CSS for math rendering
-  orca.themes.injectCSSResource(
-    "https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css",
-    `${pluginName}-katex`,
-  );
+  orca.themes.injectCSSResource(`${pluginName}/dist/style.css`, pluginName);
+
 
   console.log(`${pluginName} loaded.`);
 }
 
 export async function unload() {
   orca.themes.removeCSSResources(pluginName);
-  orca.themes.removeCSSResources(`${pluginName}-katex`);
   orca.renderers.unregisterBlock("gotit");
   orca.converters.unregisterBlock("plain", "gotit");
   orca.commands.unregisterEditorCommand("gotit.insertQuiz");

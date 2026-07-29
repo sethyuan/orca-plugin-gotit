@@ -1,3 +1,4 @@
+import Prism from "prismjs";
 import { clone, debounce } from "rambdax";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -16,6 +17,35 @@ import {
 } from "../libs/ai";
 import { t } from "../libs/l10n";
 import { getRandomQuestions, saveQuestions } from "../libs/questions";
+
+// ---- Common language components for syntax highlighting ----
+// Dependencies (required by other languages)
+import "prismjs/components/prism-c";
+import "prismjs/components/prism-java";
+import "prismjs/components/prism-markup-templating";
+
+// Languages with no external deps (or deps already in core)
+import "prismjs/components/prism-bash";
+import "prismjs/components/prism-json";
+import "prismjs/components/prism-python";
+import "prismjs/components/prism-rust";
+import "prismjs/components/prism-sql";
+import "prismjs/components/prism-swift";
+import "prismjs/components/prism-yaml";
+
+// Languages that depend on the above
+import "prismjs/components/prism-cpp";
+import "prismjs/components/prism-dart";
+import "prismjs/components/prism-go";
+import "prismjs/components/prism-javascript";
+import "prismjs/components/prism-jsx";
+import "prismjs/components/prism-kotlin";
+import "prismjs/components/prism-php";
+import "prismjs/components/prism-ruby";
+import "prismjs/components/prism-scala";
+import "prismjs/components/prism-tsx";
+import "prismjs/components/prism-typescript";
+
 import EvaluationView from "./EvaluationView";
 import LoadingOverlay from "./LoadingOverlay";
 import QuizSetup from "./QuizSetup";
@@ -105,6 +135,13 @@ export default function GotItBlock({
     }
   }, [phase]);
 
+  // Apply Prism syntax highlighting to all code blocks under .gotit-container
+  useEffect(() => {
+    if (containerRef.current) {
+      Prism.highlightAllUnder(containerRef.current);
+    }
+  }, [evaluation, phase, questions]);
+
   async function saveRepr(partial: Partial<GotItRepr>) {
     const repr = block?.properties.find((p) => p.name === "_repr")?.value;
     if (repr == null) return;
@@ -177,6 +214,7 @@ export default function GotItBlock({
       const response = await orca.ai.sendMessage(conversationPrefix as any, {
         extraTools: [PRESENT_QUIZ_TOOL],
       });
+      console.log("response", conversationPrefix, response);
 
       const extracted = extractQuestionsFromResponse(response);
       if (!extracted) {
@@ -197,6 +235,7 @@ export default function GotItBlock({
         for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
           const errorMsg = buildToolResultMessage(lastToolCallId, lastError);
           currentMessages = [...currentMessages, errorMsg];
+          console.log("retry messages", currentMessages);
 
           // eslint-disable-next-line no-await-in-loop
           const retryResponse = await orca.ai.sendMessage(currentMessages, {

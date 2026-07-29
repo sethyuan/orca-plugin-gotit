@@ -1,6 +1,6 @@
+import katex from "katex";
 import MarkdownIt from "markdown-it";
 import texmath from "markdown-it-texmath";
-import katex from "katex";
 
 let md: MarkdownIt;
 
@@ -32,8 +32,9 @@ function getMarkdown(): MarkdownIt {
  */
 function preprocessMath(text: string): string {
   // Handle $...$ (inline math) — trim content, avoid matching $$
-  text = text.replace(/(?<!\$)\$([\s\S]*?)\$(?!\$)/g, (_, inner: string) =>
-    "$" + inner.trim() + "$",
+  text = text.replace(
+    /(?<!\$)\$([\s\S]*?)\$(?!\$)/g,
+    (_, inner: string) => "$" + inner.trim() + "$",
   );
   return text;
 }
@@ -44,6 +45,6 @@ export function renderMarkdown(text: string): string {
   const html = getMarkdown().render(text);
   // Wrap tables in a div for horizontal scrolling
   return html
-    .replace(/<table>/g, '<div class="gotit-evaluation-content-table"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+    .replace(/<table>/g, '<div class="gotit-container-table"><table>')
+    .replace(/<\/table>/g, "</table></div>");
 }

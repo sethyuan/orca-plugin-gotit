@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import Prism from "prismjs";
 import { t } from "../libs/l10n";
 import { renderMarkdown } from "../libs/markdown";
 import DomainInfoBar from "./DomainInfoBar";
@@ -21,13 +20,6 @@ export default function EvaluationView({ evaluation, domain, scope, onReEvaluate
   useEffect(() => {
     if (contentRef.current) {
       contentRef.current.scrollTop = contentRef.current.scrollHeight;
-    }
-  }, [evaluation]);
-
-  // Apply Prism syntax highlighting after content is rendered
-  useEffect(() => {
-    if (contentRef.current && evaluation) {
-      Prism.highlightAllUnder(contentRef.current);
     }
   }, [evaluation]);
 
