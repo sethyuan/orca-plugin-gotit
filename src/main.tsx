@@ -1,10 +1,10 @@
+import "katex/dist/katex.min.css";
 import GotItBlock from "./components/GotItBlock";
 import { initDomains } from "./libs/domains";
 import { setupL10N, t } from "./libs/l10n";
 import { initQuestions } from "./libs/questions";
 import { isBlockEmpty } from "./libs/utils";
-import "katex/dist/katex.min.css";
-import "./styles.css";
+import "./style.css";
 import zhCN from "./translations/zhCN";
 
 let pluginName: string;
@@ -86,7 +86,6 @@ export async function load(_name: string) {
 
   // Inject styles
   orca.themes.injectCSSResource(`${pluginName}/dist/style.css`, pluginName);
-
 
   console.log(`${pluginName} loaded.`);
 }

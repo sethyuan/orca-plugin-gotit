@@ -338,20 +338,20 @@
   white-space: normal;
 }
 
-.gotit-container h1,
-.gotit-container h2,
-.gotit-container h3 {
+.gotit-evaluation-content h1,
+.gotit-evaluation-content h2,
+.gotit-evaluation-content h3 {
   margin-top: 20px;
   margin-bottom: 8px;
 }
 
-.gotit-container h1:first-child,
-.gotit-container h2:first-child,
-.gotit-container h3:first-child {
+.gotit-evaluation-content h1:first-child,
+.gotit-evaluation-content h2:first-child,
+.gotit-evaluation-content h3:first-child {
   margin-top: 0;
 }
 
-.gotit-container p {
+.gotit-evaluation-content p {
   margin: 8px 0;
 }
 
