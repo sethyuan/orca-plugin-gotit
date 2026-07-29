@@ -140,7 +140,7 @@ export default function GotItBlock({
     if (containerRef.current) {
       Prism.highlightAllUnder(containerRef.current);
     }
-  }, [evaluation, phase, questions]);
+  }, [evaluation, phase, questions, maximized]);
 
   async function saveRepr(partial: Partial<GotItRepr>) {
     const repr = block?.properties.find((p) => p.name === "_repr")?.value;
