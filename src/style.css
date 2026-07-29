@@ -505,9 +505,6 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .gotit-container table thead {
-    background-color: var(--orca-color-gray-9);
-  }
 
   /* Prism.js 语法高亮 - 暗色模式 */
   .gotit-container .token.comment,

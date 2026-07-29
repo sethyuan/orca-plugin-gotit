@@ -40,13 +40,13 @@ export default function QuizView({
           hasError = true;
         }
       } else if (q.type === "single") {
-        if (!ans) {
+        if (ans === undefined || ans === null || (typeof ans === 'number' && ans < 0)) {
           newErrors[i] = true;
           hasError = true;
         }
       } else {
         // multi
-        if (!ans || (ans as string[]).length === 0) {
+        if (!Array.isArray(ans) || (ans as any[]).length === 0) {
           newErrors[i] = true;
           hasError = true;
         }

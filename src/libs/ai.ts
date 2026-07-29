@@ -16,7 +16,7 @@ export type Question = {
   options?: string[];
 };
 
-export type AnswerValue = string | string[];
+export type AnswerValue = string | string[] | number | number[];
 
 /** A standard chat message as used by Orca AI. */
 export type ChatMessage = {
@@ -104,6 +104,8 @@ ${encode(
   })),
 )}
 
+Note: For single-choice and multiple-choice questions, the answer value is the 0-based index of the selected option (or an array of indices for multi-select) within the options array. For text questions, the answer is the user's free-text input.
+
 Please evaluate each answer. For each question, present the evaluation in the following format:
 
 """
@@ -120,7 +122,6 @@ Please evaluate each answer. For each question, present the evaluation in the fo
 - Append \` ${yourAnswerMarker}\` to the user's selected option(s).
 - If the user selected a correct option, it should have both ✅ and the marker.
 - If the user selected an incorrect option, it should have both ❌ and the marker.
-- Use the exact original text of each option — do not paraphrase or reword.
 
 ## Explanation
 Provide a detailed explanation of the correct answer with reference to the domain knowledge.
@@ -147,6 +148,8 @@ export function buildEvaluationUserMessage(
   return `Here are my answers to the quiz (keyed by question id):
 
 ${encode(answers)}
+
+Note: For single-choice and multiple-choice questions, the answer value is the 0-based index of the selected option (or an array of indices for multi-select) within the options array. For text questions, the answer is the user's free-text input.
 
 Please evaluate each answer. For each question, present the evaluation in the following format:
 
@@ -181,7 +184,7 @@ export const PRESENT_QUIZ_TOOL: ChatCompletionFunctionTool = {
   type: "function",
   function: {
     name: "present_quiz",
-    description: "Present quiz questions with answer options to the user",
+    description: "Present quiz questions with answer options to the user. For 'single' and 'multi' type questions, you MUST provide the 'options' array. For 'text' type questions, options are not needed.",
     parameters: {
       type: "object",
       properties: {
@@ -204,6 +207,7 @@ export const PRESENT_QUIZ_TOOL: ChatCompletionFunctionTool = {
               },
               options: {
                 type: "array",
+                description: "Option labels in Markdown. Required when type is 'single' or 'multi'; omit for type 'text'.",
                 items: {
                   type: "string",
                   description: "Option label in Markdown",

@@ -10,8 +10,8 @@ type Props = {
   groupId: string | number;
   question: Question;
   index: number;
-  value: string | string[] | undefined;
-  onChange: (value: string | string[]) => void;
+  value: string | string[] | number | number[] | undefined;
+  onChange: (value: string | string[] | number | number[]) => void;
   error?: boolean;
 };
 
@@ -55,19 +55,19 @@ export default function QuestionCard({
   }
 
   const isMulti = question.type === "multi";
-  const selected = (value as string[]) || [];
+  const selected = (value as number[]) || [];
 
-  const handleToggle = (optionLabel: string) => {
+  const handleToggle = (optionIndex: number) => {
     if (isMulti) {
       const set = new Set(selected);
-      if (set.has(optionLabel)) {
-        set.delete(optionLabel);
+      if (set.has(optionIndex)) {
+        set.delete(optionIndex);
       } else {
-        set.add(optionLabel);
+        set.add(optionIndex);
       }
       onChange(Array.from(set));
     } else {
-      onChange(optionLabel);
+      onChange(optionIndex);
     }
   };
 
@@ -80,15 +80,15 @@ export default function QuestionCard({
       <div className="gotit-options">
         {(question.options ?? []).map((option, oi) => {
           const checked = isMulti
-            ? selected.includes(option)
-            : value === option;
+            ? selected.includes(oi)
+            : value === oi;
           const optId = `gotit-q-${groupId}-${index}-${oi}`;
           return (
             <div key={oi} className="gotit-option-row">
               {isMulti ? (
                 <Checkbox
                   checked={checked}
-                  onChange={() => handleToggle(option)}
+                  onChange={() => handleToggle(oi)}
                   className="gotit-option-input"
                 />
               ) : (
@@ -97,14 +97,14 @@ export default function QuestionCard({
                   id={optId}
                   name={`gotit-q-${groupId}-${index}`}
                   checked={checked}
-                  onChange={() => handleToggle(option)}
+                  onChange={() => handleToggle(oi)}
                   className="gotit-option-input"
                 />
               )}
               <label
                 htmlFor={isMulti ? undefined : optId}
                 className={`gotit-option ${checked ? "gotit-option-selected" : ""}`}
-                onClick={isMulti ? () => handleToggle(option) : undefined}
+                onClick={isMulti ? () => handleToggle(oi) : undefined}
                 dangerouslySetInnerHTML={{ __html: optionHtmls[oi] }}
               />
             </div>

@@ -174,7 +174,11 @@ export default function GotItBlock({
   );
 
   async function handleStart() {
-    if (!domain) return;
+    if (!domain) {
+      orca.notify("warn", t("Learning domain is not specified."));
+      return;
+    }
+
     setLoading(true);
     try {
       const questionCount =
@@ -214,7 +218,6 @@ export default function GotItBlock({
       const response = await orca.ai.sendMessage(conversationPrefix as any, {
         extraTools: [PRESENT_QUIZ_TOOL],
       });
-      console.log("response", conversationPrefix, response);
 
       const extracted = extractQuestionsFromResponse(response);
       if (!extracted) {
@@ -225,7 +228,11 @@ export default function GotItBlock({
 
       if (extracted.error) {
         // Invalid tool arguments — retry in a loop, sending error back each time
-        let currentMessages: any[] = [...(conversationPrefix as any)];
+        // Start with conversation prefix + the assistant's tool_call message
+        let currentMessages: any[] = [
+          ...(conversationPrefix as any),
+          response.choices[0].message,
+        ];
         let success = false;
         let lastAssistantMsg: any;
         let lastQuestions: Question[] = [];
@@ -235,7 +242,6 @@ export default function GotItBlock({
         for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
           const errorMsg = buildToolResultMessage(lastToolCallId, lastError);
           currentMessages = [...currentMessages, errorMsg];
-          console.log("retry messages", currentMessages);
 
           // eslint-disable-next-line no-await-in-loop
           const retryResponse = await orca.ai.sendMessage(currentMessages, {
@@ -260,6 +266,11 @@ export default function GotItBlock({
             break;
           }
 
+          // Add the assistant's message so the tool_call is part of history
+          currentMessages = [
+            ...currentMessages,
+            retryResponse.choices[0].message,
+          ];
           lastToolCallId = retryExtracted.toolCallId;
           lastError = retryExtracted.error || "Invalid question format";
         }

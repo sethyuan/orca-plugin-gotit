@@ -43,6 +43,7 @@ const zhCN: Record<string, string> = {
   Copied: "已复制",
   "Re-evaluate": "重新评测",
   "Failed to copy": "复制失败",
+  "Learning domain is not specified.": "未指定学习领域",
 };
 
 export default zhCN;
