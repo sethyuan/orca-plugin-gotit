@@ -2,6 +2,8 @@
 
 Learn by tesing yourself! An AI based learning plugin for Orca Note.
 
+<img width="900" height="1174" alt="SCR-20260730-ietf" src="https://github.com/user-attachments/assets/a4397712-497b-4fc4-9d79-1d5ed7af8e60" />
+
 ## Usage
 
 1. Download the zip file from the [releases page](https://github.com/sethyuan/orca-plugin-gotit/releases) and extract it into Orca Note's `plugins` directory.
@@ -17,3 +19,7 @@ Learn by tesing yourself! An AI based learning plugin for Orca Note.
 2. Run `pnpm build` on the project's root directory to build the plugin.
 
 3. Start/restart Orca Note, you'll find the plugin under the app's settings, enable the plugin and you're good to go.
+
+## Wireframe
+
+<img width="1624" height="1061" alt="SCR-20260730-icxc" src="https://github.com/user-attachments/assets/c01ce7b7-6d17-40e5-911b-3cde3a6b2639" />
