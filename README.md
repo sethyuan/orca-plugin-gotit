@@ -23,3 +23,9 @@ Learn by tesing yourself! An AI based learning plugin for Orca Note.
 ## Wireframe
 
 <img width="1624" height="1061" alt="SCR-20260730-icxc" src="https://github.com/user-attachments/assets/c01ce7b7-6d17-40e5-911b-3cde3a6b2639" />
+
+## Donation
+
+<a href='https://ko-fi.com/R5R213X8MC' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi2.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+
+<image width="500" alt="Donate" src="https://github.com/sethyuan/orca-plugin-focus-mode/raw/refs/heads/main/donate.avif" />
